@@ -60,7 +60,7 @@ void InitEventNumberCache(void)
 ///----------------------------------------------------------------------------
 void AddEventNumberToCache(uint16 eventNumber)
 {
-	if (g_eventNumberCache[eventNumber] == NO_EVENT_FILE)
+	if ((g_eventNumberCache[eventNumber] == NO_EVENT_FILE) || (g_eventNumberCache[eventNumber] == EVENT_FILE_FOUND))
 	{
 		g_eventNumberCache[eventNumber] = EVENT_REFERENCE_VALID;
 		g_eventNumberCacheValidEntries++;
