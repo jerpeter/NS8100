@@ -475,7 +475,7 @@ void LoadUnitConfigDefaults(UNIT_CONFIG_STRUCT* unitConfigPtr)
 	unitConfigPtr->legacyDqmLimit = DISABLED;
 	unitConfigPtr->pretrigBufferDivider = PRETRIGGER_BUFFER_QUARTER_SEC_DIV;
 	unitConfigPtr->cycleEndTimeHour = 0;
-	unitConfigPtr->rs232PowerSavings = ENABLED;
+	unitConfigPtr->rs232PowerSavings = DISABLED;
 	unitConfigPtr->saveCompressedData = SAVE_EXTRA_FILE_COMPRESSED_DATA;
 	unitConfigPtr->storedEventsCapMode = DISABLED;
 	unitConfigPtr->storedEventLimit = STORED_EVENT_LIMIT_DEFAULT_VALUE;
