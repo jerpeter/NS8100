@@ -1163,6 +1163,16 @@ void CacheSummaryListEntryToEventList(uint8 entryType)
 ///----------------------------------------------------------------------------
 ///	Function Break
 ///----------------------------------------------------------------------------
+void ClearEventListCacheEntry(uint16_t eventNumber)
+{
+	EVENT_LIST_ENTRY_STRUCT* eventListCache = (EVENT_LIST_ENTRY_STRUCT*)&g_eventDataBuffer[EVENT_LIST_CACHE_OFFSET];
+
+	memset(&eventListCache[eventNumber], 0, sizeof(EVENT_LIST_ENTRY_STRUCT));
+}
+
+///----------------------------------------------------------------------------
+///	Function Break
+///----------------------------------------------------------------------------
 void ClearEventListCache(void)
 {
 	// Clear out the event list cache
@@ -1960,6 +1970,8 @@ void DeleteEventFileRecords(void)
 
 		sprintf((char*)g_spareBuffer, "%s %d %s", getLangText(REMOVED_TEXT), g_eventNumberCacheValidEntries, getLangText(EVENTS_TEXT));
 		OverlayMessage(getLangText(DELETE_EVENTS_TEXT), (char*)g_spareBuffer, 3 * SOFT_SECS);
+
+		ClearEventListCache();
 
 		InitEventNumberCache();
 		InitSummaryListFile();
@@ -2839,6 +2851,8 @@ void RemoveExcessEventsAboveCap(void)
 			g_eventNumberCache[currentEventIndex] = NO_EVENT_FILE;
 			g_eventNumberCacheOldestIndex++;
 			g_eventNumberCacheValidEntries--;
+
+			ClearEventListCacheEntry(currentEventIndex);
 		}
 
 		currentEventIndex++;
